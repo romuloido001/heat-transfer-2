@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heat on the Move | Grade 7 Science</title>
+  <meta name="description" content="An interactive Grade 7 science lesson on heat transfer: conduction, convection and radiation. Includes three labs, a sorting game and a quiz.">
+  <meta name="theme-color" content="#fbf6ee">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to lesson</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Heat on the Move, back to top">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </span>
+        <span class="brand-text">
+          <strong>Heat on the Move</strong>
+          <small>Grade 7 Science</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Lesson sections">
+        <a href="#learn" class="nav-link">Learn</a>
+        <a href="#examples" class="nav-link">Examples</a>
+        <a href="#labs" class="nav-link">Labs</a>
+        <a href="#sort" class="nav-link">Sort it</a>
+        <a href="#activities" class="nav-link">Activities</a>
+        <a href="#worksheets" class="nav-link">Worksheets</a>
+        <a href="#quiz" class="nav-link">Quiz</a>
+      </nav>
+
+      <div class="header-status">
+        <span class="save-pill" id="savePill" data-state="local" title="Your progress is saved in this browser.">
+          <span class="save-dot" aria-hidden="true"></span>
+          <span id="saveText">Saved on this device</span>
+        </span>
+        <div class="progress-pill" id="progressPill" title="Lesson progress" aria-label="Lesson progress: 0 percent">
+          <span id="progressPercent">0%</span>
+          <span class="progress-mini" aria-hidden="true"><span id="progressMiniBar"></span></span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================== HERO ============================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Grade 7 Science · Heat and Energy</p>
+          <h1 id="hero-title">Heat is <span class="highlight">on the move.<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M4 13 C 60 2, 120 18, 175 9 S 260 4, 296 11" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg></span></h1>
+          <p class="lead">Why does a metal spoon feel cold? How does the Sun warm your face across space? Discover the three ways heat travels — then test your skills in the heat labs.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#learn">Start the lesson
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a class="btn btn-ghost" href="#labs">Jump into a lab</a>
+          </div>
+          <ul class="hero-stats" aria-label="Lesson at a glance">
+            <li><strong>6</strong><span>interactive activities</span></li>
+            <li><strong>4</strong><span>printable worksheets</span></li>
+            <li><strong>20</strong><span>quiz questions</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-art">
+          <div class="thermal-card">
+            <div class="thermal-top">
+              <span class="live-dot"><i aria-hidden="true"></i> Thermal view</span>
+              <span class="thermal-scale">HOT <span class="scale-bar" aria-hidden="true"></span> COLD</span>
+            </div>
+            <svg class="thermal-svg" viewBox="0 0 520 400" role="img" aria-label="Thermal camera illustration of a pot on a hot stove, with heat moving through the pot and into the air.">
+              <defs>
+                <linearGradient id="potGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#6d3bd1"/>
+                  <stop offset="0.32" stop-color="#c33a9b"/>
+                  <stop offset="0.64" stop-color="#fb6a45"/>
+                  <stop offset="1" stop-color="#ffe14d"/>
+                </linearGradient>
+                <linearGradient id="handleGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0" stop-color="#7c3aed"/>
+                  <stop offset="1" stop-color="#fb923c"/>
+                </linearGradient>
+                <radialGradient id="hotGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#ffe14d" stop-opacity="0.95"/>
+                  <stop offset="0.45" stop-color="#fb923c" stop-opacity="0.5"/>
+                  <stop offset="1" stop-color="#fb923c" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="steamGrad" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#f5d0fe" stop-opacity="0.7"/>
+                  <stop offset="1" stop-color="#f5d0fe" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="thermoGrad" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0" stop-color="#fde047"/>
+                  <stop offset="0.55" stop-color="#fb923c"/>
+                  <stop offset="1" stop-color="#e879f9"/>
+                </linearGradient>
+                <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+                  <feGaussianBlur stdDeviation="12"/>
+                </filter>
+              </defs>
+
+              <rect width="520" height="400" rx="24" fill="#0d1226"/>
+              <g stroke="#9ca3af" stroke-opacity="0.08" stroke-width="1">
+                <path d="M0 80H520M0 160H520M0 240H520M0 320H520M86 0V400M172 0V400M260 0V400M348 0V400M434 0V400"/>
+              </g>
+
+              <!-- ambient heat bloom -->
+              <ellipse cx="255" cy="310" rx="215" ry="105" fill="url(#hotGlow)" filter="url(#softGlow)"/>
+
+              <!-- stool / stove -->
+              <ellipse cx="255" cy="338" rx="158" ry="17" fill="#1b2142"/>
+              <rect x="128" y="300" width="254" height="26" rx="13" fill="#2a2350"/>
+              <ellipse cx="255" cy="300" rx="112" ry="15" fill="#f97316" opacity="0.82"/>
+              <ellipse cx="255" cy="300" rx="74" ry="9" fill="#fde047" opacity="0.92"/>
+              <g fill="#2a2350">
+                <rect x="146" y="330" width="12" height="38" rx="6"/>
+                <rect x="352" y="330" width="12" height="38" rx="6"/>
+              </g>
+
+              <!-- steam wisps -->
+              <g class="steam" fill="none" stroke-linecap="round" stroke-width="8" filter="url(#softGlow)">
+                <path d="M208 156 C 190 126, 228 112, 212 82" stroke="#f0abfc" opacity="0.55"/>
+                <path d="M260 148 C 240 114, 282 98, 264 62" stroke="#f5d0fe" opacity="0.7"/>
+                <path d="M310 156 C 294 128, 330 112, 316 86" stroke="#f0abfc" opacity="0.5"/>
+              </g>
+
+              <!-- pot handles -->
+              <path d="M170 218 C 110 212, 108 262, 176 260" fill="none" stroke="url(#handleGrad)" stroke-width="16" stroke-linecap="round"/>
+              <path d="M340 218 C 400 212, 402 262, 334 260" fill="none" stroke="url(#handleGrad)" stroke-width="16" stroke-linecap="round"/>
+
+              <!-- pot body -->
+              <path d="M160 198 H350 L336 290 C 334 307, 322 316, 306 316 H204 C 188 316, 176 307, 174 290 Z" fill="url(#potGrad)"/>
+              <path d="M190 220 C 192 248, 196 280, 210 300" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="255" cy="198" rx="97" ry="19" fill="#8b3dff"/>
+              <ellipse cx="255" cy="199" rx="84" ry="12" fill="#35185f"/>
+              <g fill="#f0abfc" opacity="0.8">
+                <circle cx="226" cy="198" r="6"/>
+                <circle cx="250" cy="194" r="4"/>
+                <circle cx="276" cy="200" r="5"/>
+                <circle cx="298" cy="196" r="3"/>
+              </g>
+              <rect x="236" y="172" width="38" height="14" rx="7" fill="#d946ef"/>
+
+              <!-- thermometer -->
+              <g transform="translate(428 92)">
+                <rect x="0" y="0" width="26" height="170" rx="13" fill="#1f2748" stroke="#9ca3af" stroke-opacity="0.22" stroke-width="2"/>
+                <rect x="7" y="52" width="12" height="109" rx="6" fill="url(#thermoGrad)"/>
+                <circle cx="13" cy="168" r="19" fill="#fb923c"/>
+                <circle cx="13" cy="168" r="11" fill="#fde047"/>
+                <g stroke="#cbd5e1" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round">
+                  <path d="M32 24h9M32 52h13M32 80h9M32 108h13M32 136h9"/>
+                </g>
+              </g>
+
+            </svg>
+            <div class="thermal-foot">
+              <span class="thermal-caption">One pot. Three ways heat moves.</span>
+            </div>
+          </div>
+
+          <div class="way-chip chip-conduction" aria-hidden="true">
+            <span class="way-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M2 6l2 2M2 18l2-2M20 6l2 2M20 18l2-2"/></svg></span>
+            <span><strong>Conduction</strong><small>through touch</small></span>
+          </div>
+          <div class="way-chip chip-convection" aria-hidden="true">
+            <span class="way-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><path d="M8 14c1.3-1.4 2.7-1.4 4 0s2.7 1.4 4 0"/></svg></span>
+            <span><strong>Convection</strong><small>by moving fluid</small></span>
+          </div>
+          <div class="way-chip chip-radiation" aria-hidden="true">
+            <span class="way-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></span>
+            <span><strong>Radiation</strong><small>as infrared waves</small></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LEARN ============================== -->
+    <section class="section" id="learn" aria-labelledby="learn-title">
+      <div class="container">
+        <div class="big-idea reveal">
+          <div class="big-idea-copy">
+            <p class="kicker">The big idea</p>
+            <h2 id="learn-title">Heat always moves from <span class="text-hot">hot</span> to <span class="text-cold">cold</span>.</h2>
+            <p>Heat is energy that moves from a warmer object to a cooler object. It keeps moving until both objects reach the same temperature.</p>
+            <div class="heat-flow" aria-label="Heat moves from a warmer object to a cooler object.">
+              <span class="flow-object flow-hot"><span class="flow-icon" aria-hidden="true"></span><span><strong>Warmer object</strong><small>faster particles</small></span></span>
+              <span class="flow-arrow" aria-hidden="true"><span>HEAT</span><svg viewBox="0 0 64 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h57M50 4l9 8-9 8"/></svg></span>
+              <span class="flow-object flow-cold"><span class="flow-icon" aria-hidden="true"></span><span><strong>Cooler object</strong><small>slower particles</small></span></span>
+            </div>
+            <p class="big-idea-foot">Heat never flows on its own from a cooler object to a warmer one.</p>
+          </div>
+
+          <div class="particle-demo" aria-label="Particle model of hot and cold objects">
+            <div class="particle-demo-head">
+              <span class="mini-label">Particle check</span>
+              <h3>What is temperature?</h3>
+              <p>Temperature tells us how fast particles move <em>on average</em>.</p>
+            </div>
+            <div class="particle-row particle-row-hot">
+              <div class="particle-row-top"><strong>Hot</strong><span>particles move fast</span></div>
+              <div class="particle-box" aria-hidden="true">
+                <i style="--x:8%;--y:24%;--d:.42s;--dl:0s"></i>
+                <i style="--x:25%;--y:62%;--d:.36s;--dl:.08s"></i>
+                <i style="--x:42%;--y:28%;--d:.46s;--dl:.15s"></i>
+                <i style="--x:58%;--y:66%;--d:.34s;--dl:.04s"></i>
+                <i style="--x:74%;--y:32%;--d:.4s;--dl:.12s"></i>
+                <i style="--x:88%;--y:64%;--d:.44s;--dl:.02s"></i>
+                <i style="--x:16%;--y:78%;--d:.38s;--dl:.2s"></i>
+                <i style="--x:52%;--y:16%;--d:.41s;--dl:.06s"></i>
+              </div>
+            </div>
+            <div class="particle-row particle-row-cold">
+              <div class="particle-row-top"><strong>Cold</strong><span>particles move slowly</span></div>
+              <div class="particle-box" aria-hidden="true">
+                <i style="--x:10%;--y:38%;--d:2.3s;--dl:0s"></i>
+                <i style="--x:28%;--y:66%;--d:2.7s;--dl:.3s"></i>
+                <i style="--x:45%;--y:32%;--d:2.5s;--dl:.6s"></i>
+                <i style="--x:62%;--y:62%;--d:2.9s;--dl:.15s"></i>
+                <i style="--x:79%;--y:36%;--d:2.4s;--dl:.5s"></i>
+                <i style="--x:90%;--y:68%;--d:2.6s;--dl:.05s"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="vocab-grid">
+          <article class="vocab-card reveal">
+            <span class="vocab-number">01</span>
+            <h3>Heat</h3>
+            <p>Energy that moves from a warmer object to a cooler object.</p>
+          </article>
+          <article class="vocab-card reveal">
+            <span class="vocab-number">02</span>
+            <h3>Temperature</h3>
+            <p>A measure of how fast the particles in a substance move on average.</p>
+          </article>
+          <article class="vocab-card reveal">
+            <span class="vocab-number">03</span>
+            <h3>Heat flow stops</h3>
+            <p>When two objects reach the same temperature, there is no more net heat flow between them.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== EXAMPLES ============================== -->
+    <section class="section section-examples" id="examples" aria-labelledby="examples-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Everyday examples</p>
+          <h2 id="examples-title">Spot heat on the move.</h2>
+          <p>Look for these examples at home, at school and outside. Each one shows one way that heat travels.</p>
+        </div>
+
+        <div class="example-grid">
+          <article class="example-card example-conduction reveal">
+            <span class="example-tag">Conduction</span>
+            <h3>A metal spoon in hot soup</h3>
+            <p>Heat moves along the spoon by direct contact. The handle gets warm.</p>
+          </article>
+          <article class="example-card example-convection reveal">
+            <span class="example-tag">Convection</span>
+            <h3>Water boiling in a pot</h3>
+            <p>Warm water rises, cools at the top and sinks. Then it warms again.</p>
+          </article>
+          <article class="example-card example-radiation reveal">
+            <span class="example-tag">Radiation</span>
+            <h3>Sunlight on your skin</h3>
+            <p>The Sun sends infrared waves across space. The waves warm your skin.</p>
+          </article>
+          <article class="example-card example-conduction reveal">
+            <span class="example-tag">Conduction</span>
+            <h3>Bare feet on hot sand</h3>
+            <p>Heat moves from the warm sand into your skin where they touch.</p>
+          </article>
+          <article class="example-card example-convection reveal">
+            <span class="example-tag">Convection</span>
+            <h3>Warm air from a radiator</h3>
+            <p>Warm air rises toward the ceiling. Cooler air sinks to take its place.</p>
+          </article>
+          <article class="example-card example-radiation reveal">
+            <span class="example-tag">Radiation</span>
+            <h3>Warmth from a campfire</h3>
+            <p>Infrared waves warm your face. You do not touch the fire.</p>
+          </article>
+          <article class="example-card example-conduction reveal">
+            <span class="example-tag">Conduction</span>
+            <h3>An ice cube in your hand</h3>
+            <p>Heat moves from your warm hand into the colder ice. The ice melts.</p>
+          </article>
+          <article class="example-card example-convection reveal">
+            <span class="example-tag">Convection</span>
+            <h3>A sea breeze</h3>
+            <p>The land warms faster than the sea. Warm air over the land rises, and cool air from the sea moves in.</p>
+          </article>
+          <article class="example-card example-radiation reveal">
+            <span class="example-tag">Radiation</span>
+            <h3>A hot toaster</h3>
+            <p>The hot coils send out infrared waves. The waves warm the bread without touching it.</p>
+          </article>
+          <article class="example-card example-conduction reveal">
+            <span class="example-tag">Conduction</span>
+            <h3>A pancake on a hot pan</h3>
+            <p>The pan touches the pancake and passes heat into it. The pancake cooks.</p>
+          </article>
+          <article class="example-card example-convection reveal">
+            <span class="example-tag">Convection</span>
+            <h3>A hot-air balloon</h3>
+            <p>The burner heats the air inside the balloon. The warm air rises and lifts the balloon.</p>
+          </article>
+          <article class="example-card example-radiation reveal">
+            <span class="example-tag">Radiation</span>
+            <h3>The Sun warming Earth</h3>
+            <p>Earth gets heat from the Sun through empty space. No matter is needed to carry it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== LABS ============================== -->
+    <section class="section section-labs" id="labs" aria-labelledby="labs-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Three ways heat travels</p>
+          <h2 id="labs-title">Pick a lab. Turn up the heat.</h2>
+          <p>Read the science, then test it. Finish all three labs to light up your progress.</p>
+        </div>
+
+        <div class="lab-tabs reveal" role="tablist" aria-label="Heat transfer labs">
+          <button class="lab-tab is-active" id="tab-conduction" role="tab" aria-selected="true" aria-controls="panel-conduction" data-lab="conduction" type="button">
+            <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="3" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M2 6l2 2M2 18l2-2M20 6l2 2M20 18l2-2"/></svg></span>
+            <span class="tab-copy"><strong>Conduction</strong><small>Solids · direct contact</small></span>
+            <span class="tab-check" aria-label="Explored"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </button>
+          <button class="lab-tab" id="tab-convection" role="tab" aria-selected="false" aria-controls="panel-convection" data-lab="convection" tabindex="-1" type="button">
+            <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><path d="M8 14c1.3-1.4 2.7-1.4 4 0s2.7 1.4 4 0"/></svg></span>
+            <span class="tab-copy"><strong>Convection</strong><small>Liquids and gases</small></span>
+            <span class="tab-check" aria-label="Explored"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </button>
+          <button class="lab-tab" id="tab-radiation" role="tab" aria-selected="false" aria-controls="panel-radiation" data-lab="radiation" tabindex="-1" type="button">
+            <span class="tab-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="3.5" fill="currentColor" stroke="none"/><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8"/></svg></span>
+            <span class="tab-copy"><strong>Radiation</strong><small>Infrared waves</small></span>
+            <span class="tab-check" aria-label="Explored"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          </button>
+        </div>
+
+        <!-- CONDUCTION PANEL -->
+        <div class="lab-panel is-active" id="panel-conduction" role="tabpanel" aria-labelledby="tab-conduction" tabindex="0">
+          <div class="lab-text">
+            <span class="lab-kicker">Lab 01 · Conduction</span>
+            <h3>Heat travels by touch.</h3>
+            <p class="lab-lead">Conduction is heat transfer by <strong>direct contact</strong>. Particles pass their extra energy to their neighbors by bumping into them.</p>
+            <div class="key-idea">
+              <span class="key-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="2.6" fill="currentColor" stroke="none"/><circle cx="14" cy="12" r="2.6" fill="currentColor" stroke="none"/><path d="M19 12h3M2 9l1.5 3L2 15"/></svg></span>
+              <div>
+                <strong>Particle picture</strong>
+                <p>In a solid, particles stay in place and vibrate. Heated particles vibrate faster and bump into slower neighbors. The energy moves along — the particles do not.</p>
+              </div>
+            </div>
+            <ul class="fact-list">
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Metals are good conductors.</strong> Heat passes through them quickly.</div></li>
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Wood, plastic and air are insulators.</strong> They slow heat down.</div></li>
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Spot it:</strong> a metal spoon in hot soup, a pan handle, or bare feet on hot sand.</div></li>
+            </ul>
+          </div>
+          <div class="lab-stage">
+            <div class="stage-head">
+              <span class="stage-label">Lab 1 · Heat a rod</span>
+              <span class="stage-status" id="conductionStatus"><i aria-hidden="true"></i><span>Ready</span></span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="conductionCanvas" width="760" height="330" role="img" aria-label="A rod made of particles. Adding heat to the left end makes particles there vibrate faster and pass energy to their neighbors on the right."></canvas>
+            </div>
+            <div class="stage-controls">
+              <div class="segmented" role="group" aria-label="Choose the rod material">
+                <button type="button" class="seg-btn mat-btn is-active" data-material="metal">Metal</button>
+                <button type="button" class="seg-btn mat-btn" data-material="glass">Glass</button>
+                <button type="button" class="seg-btn mat-btn" data-material="plastic">Plastic</button>
+                <button type="button" class="seg-btn mat-btn" data-material="wood">Wood</button>
+              </div>
+              <div class="stage-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="conductionHeatBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                  <span id="conductionHeatLabel">Add heat</span>
+                </button>
+                <button type="button" class="btn btn-ghost-dark btn-sm" id="conductionResetBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                  Reset
+                </button>
+              </div>
+            </div>
+            <div class="temp-strip" aria-label="Rod temperatures">
+              <div class="temp-item"><span>Left end</span><strong id="tempLeft">22°C</strong></div>
+              <div class="temp-item"><span>Middle</span><strong id="tempMid">22°C</strong></div>
+              <div class="temp-item"><span>Right end</span><strong id="tempRight">22°C</strong></div>
+            </div>
+            <p class="stage-note" id="conductionNote" role="status">Pick a material, then add heat to the left end. Watch how fast the energy travels.</p>
+          </div>
+        </div>
+
+        <!-- CONVECTION PANEL -->
+        <div class="lab-panel" id="panel-convection" role="tabpanel" aria-labelledby="tab-convection" tabindex="0" hidden>
+          <div class="lab-text">
+            <span class="lab-kicker">Lab 02 · Convection</span>
+            <h3>Heat travels with the fluid.</h3>
+            <p class="lab-lead">Convection is heat transfer by the <strong>movement of a liquid or gas</strong>. Warm fluid rises, and cooler fluid sinks.</p>
+            <div class="key-idea">
+              <span class="key-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/><path d="M5 21h14"/></svg></span>
+              <div>
+                <strong>Why does warm fluid rise?</strong>
+                <p>When a liquid or gas is heated, its particles spread out. The same mass now takes up more space, so it is less dense. Less dense fluid rises above the denser, cooler fluid.</p>
+              </div>
+            </div>
+            <ul class="fact-list">
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Convection currents</strong> form when rising warm fluid and sinking cool fluid move in a loop.</div></li>
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Only fluids flow.</strong> Liquids and gases can convect. Solids cannot.</div></li>
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Spot it:</strong> boiling water, a sea breeze, or warm air rising from a radiator.</div></li>
+            </ul>
+          </div>
+          <div class="lab-stage">
+            <div class="stage-head">
+              <span class="stage-label">Lab 2 · Heat water in a beaker</span>
+              <span class="stage-status" id="convectionStatus"><i aria-hidden="true"></i><span>Ready</span></span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="convectionCanvas" width="760" height="330" role="img" aria-label="A beaker of water being heated from below. Warm water rises in the middle, moves across the top, cools, and sinks at the sides."></canvas>
+            </div>
+            <div class="stage-controls">
+              <div class="stage-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="convectionHeatBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                  <span id="convectionHeatLabel">Turn on heat</span>
+                </button>
+                <button type="button" class="btn btn-ghost-dark btn-sm" id="convectionResetBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                  Reset
+                </button>
+              </div>
+            </div>
+            <div class="temp-strip temp-strip-2" aria-label="Water temperatures">
+              <div class="temp-item"><span>Top of beaker</span><strong id="convTopTemp">22°C</strong></div>
+              <div class="temp-item"><span>Bottom of beaker</span><strong id="convBottomTemp">22°C</strong></div>
+            </div>
+            <p class="stage-note" id="convectionNote" role="status">Turn on the heat and follow one particle all the way around its loop.</p>
+          </div>
+        </div>
+
+        <!-- RADIATION PANEL -->
+        <div class="lab-panel" id="panel-radiation" role="tabpanel" aria-labelledby="tab-radiation" tabindex="0" hidden>
+          <div class="lab-text">
+            <span class="lab-kicker">Lab 03 · Radiation</span>
+            <h3>Heat travels as waves.</h3>
+            <p class="lab-lead">Radiation is heat transfer by <strong>infrared waves</strong>. It does not need a solid, liquid or gas — it can travel through empty space.</p>
+            <div class="key-idea">
+              <span class="key-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/></svg></span>
+              <div>
+                <strong>No matter needed</strong>
+                <p>Warm objects give off infrared waves. These waves carry energy and can pass through a vacuum. That is how the Sun's heat reaches Earth through space.</p>
+              </div>
+            </div>
+            <ul class="fact-list">
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Matte black surfaces</strong> absorb more infrared radiation. <strong>Shiny, light surfaces</strong> reflect more.</div></li>
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Distance matters.</strong> The farther you are from a heat source, the less radiation you receive.</div></li>
+              <li><span class="fact-dot" aria-hidden="true"></span><div><strong>Spot it:</strong> sunlight, a campfire, or the warmth from an oven. This is not nuclear radiation.</div></li>
+            </ul>
+          </div>
+          <div class="lab-stage">
+            <div class="stage-head">
+              <span class="stage-label">Lab 3 · Warm a thermometer</span>
+              <span class="stage-status" id="radiationStatus"><i aria-hidden="true"></i><span>Ready</span></span>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="radiationCanvas" width="760" height="330" role="img" aria-label="A heat lamp sends infrared waves to a matte black plate with a thermometer. Changing distance, surface colour or removing the air shows how radiation is absorbed."></canvas>
+            </div>
+            <div class="stage-controls stage-controls-stack">
+              <div class="stage-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="radiationLampBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg>
+                  <span id="radiationLampLabel">Turn on lamp</span>
+                </button>
+                <button type="button" class="btn btn-ghost-dark btn-sm" id="radiationResetBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                  Reset
+                </button>
+              </div>
+              <div class="range-row">
+                <label for="radiationDistance">Distance <output id="radiationDistanceOut" for="radiationDistance">2 m</output></label>
+                <input type="range" id="radiationDistance" min="1" max="5" step="1" value="2" aria-describedby="radiationNote">
+              </div>
+              <div class="stage-option-row">
+                <div class="segmented segmented-surface" role="group" aria-label="Choose the plate surface">
+                  <button type="button" class="seg-btn surface-btn is-active" data-surface="black"><i class="swatch swatch-black" aria-hidden="true"></i>Matte black</button>
+                  <button type="button" class="seg-btn surface-btn" data-surface="white"><i class="swatch swatch-white" aria-hidden="true"></i>White</button>
+                  <button type="button" class="seg-btn surface-btn" data-surface="silver"><i class="swatch swatch-silver" aria-hidden="true"></i>Shiny silver</button>
+                </div>
+                <label class="switch-row" for="radiationVacuum">
+                  <input type="checkbox" id="radiationVacuum">
+                  <span class="switch" aria-hidden="true"></span>
+                  <span>Remove the air (vacuum)</span>
+                </label>
+              </div>
+            </div>
+            <div class="temp-strip temp-strip-2" aria-label="Radiation readings">
+              <div class="temp-item"><span>Thermometer</span><strong id="radiationTemp">22°C</strong></div>
+              <div class="temp-item"><span>Surface</span><strong id="radiationSurfaceOut">Matte black</strong></div>
+            </div>
+            <p class="stage-note" id="radiationNote" role="status">Turn on the lamp. Then test distance, surface colour and a vacuum.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== SORT ============================== -->
+    <section class="section section-sort" id="sort" aria-labelledby="sort-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Sort it out</p>
+          <h2 id="sort-title">Conduction, convection or radiation?</h2>
+          <p>Read each example. Drag a card to a bin, or select a card and choose its bin. Get all 12 right to complete this mission.</p>
+        </div>
+
+        <div class="sort-shell reveal" id="sortShell">
+          <div class="sort-topline">
+            <div>
+              <h3>Where does the heat go?</h3>
+              <p class="sort-sub">Pick a card from the pile. Drop it in the bin that matches how heat moves.</p>
+            </div>
+            <span class="score-pill" id="sortScorePill">0 of 12 placed</span>
+          </div>
+
+          <div class="sort-bins">
+            <div class="sort-bin sort-bin-conduction" data-bin="conduction">
+              <div class="bin-head">
+                <span class="bin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="12" r="2.8" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.8" fill="currentColor" stroke="none"/><path d="M2 7l2 2M2 17l2-2M20 7l2 2M20 17l2-2"/></svg></span>
+                <div><h3>Conduction</h3><p>Through touching particles.</p></div>
+                <span class="bin-count" data-count="conduction">0</span>
+              </div>
+              <div class="bin-drop" data-bin="conduction" aria-label="Conduction bin"><p class="drop-hint">Drop cards here, or select a card and choose Conduction.</p></div>
+            </div>
+
+            <div class="sort-bin sort-bin-convection" data-bin="convection">
+              <div class="bin-head">
+                <span class="bin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v4.5h-4.5"/><path d="M8 14c1.3-1.4 2.7-1.4 4 0s2.7 1.4 4 0"/></svg></span>
+                <div><h3>Convection</h3><p>By moving liquid or gas.</p></div>
+                <span class="bin-count" data-count="convection">0</span>
+              </div>
+              <div class="bin-drop" data-bin="convection" aria-label="Convection bin"><p class="drop-hint">Drop cards here, or select a card and choose Convection.</p></div>
+            </div>
+
+            <div class="sort-bin sort-bin-radiation" data-bin="radiation">
+              <div class="bin-head">
+                <span class="bin-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2" fill="currentColor" stroke="none"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/></svg></span>
+                <div><h3>Radiation</h3><p>As infrared waves.</p></div>
+                <span class="bin-count" data-count="radiation">0</span>
+              </div>
+              <div class="bin-drop" data-bin="radiation" aria-label="Radiation bin"><p class="drop-hint">Drop cards here, or select a card and choose Radiation.</p></div>
+            </div>
+          </div>
+
+          <div class="pool-head">
+            <h4>Card pile <span id="sortPoolCount">12 cards left</span></h4>
+            <p>Select a card, then use the tray at the bottom of the screen.</p>
+          </div>
+          <div class="sort-pool" id="sortPool" aria-live="off"></div>
+
+          <div class="sort-actions">
+            <button type="button" class="btn btn-primary" id="sortCheckBtn" disabled>Check my answers</button>
+            <button type="button" class="btn btn-ghost" id="sortResetBtn">Start over</button>
+            <p class="sort-feedback" id="sortFeedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== ACTIVITIES ============================== -->
+    <section class="section section-activities" id="activities" aria-labelledby="activities-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">More activities</p>
+          <h2 id="activities-title">Two more ways to test your heat skills.</h2>
+          <p>Solve five heat mysteries as a detective. Then build a convection current step by step.</p>
+        </div>
+
+        <!-- Activity 1: Heat Detective -->
+        <div class="activity-shell reveal" id="detectiveShell">
+          <div class="activity-topline">
+            <div>
+              <p class="activity-kicker">Activity 1</p>
+              <h3>Heat Detective</h3>
+              <p class="activity-sub">Read each case. Choose the best answer. Get instant feedback.</p>
+            </div>
+            <span class="score-pill" id="detectiveCount">Case 1 of 5</span>
+          </div>
+
+          <div id="detectiveCase">
+            <h4 class="detective-title" id="detectiveTitle">The warm spoon</h4>
+            <p class="detective-scenario" id="detectiveScenario"></p>
+            <div class="detective-options" id="detectiveOptions" role="group" aria-labelledby="detectiveTitle"></div>
+            <div class="quiz-feedback" id="detectiveFeedback" role="status" aria-live="polite" hidden>
+              <span class="feedback-icon" id="detectiveFeedbackIcon" aria-hidden="true"></span>
+              <div>
+                <strong id="detectiveFeedbackTitle"></strong>
+                <p id="detectiveFeedbackText"></p>
+              </div>
+            </div>
+            <div class="activity-actions">
+              <button type="button" class="btn btn-primary" id="detectiveNextBtn" hidden>Next case</button>
+            </div>
+          </div>
+
+          <div class="activity-done" id="detectiveDone" hidden>
+            <h4 id="detectiveDoneTitle" tabindex="-1">Case closed!</h4>
+            <p id="detectiveDoneText"></p>
+            <button type="button" class="btn btn-ghost btn-sm" id="detectiveResetBtn">Play again</button>
+          </div>
+        </div>
+
+        <!-- Activity 2: Order the Loop -->
+        <div class="activity-shell reveal" id="sequenceShell">
+          <div class="activity-topline">
+            <div>
+              <p class="activity-kicker">Activity 2</p>
+              <h3>Order the Loop</h3>
+              <p class="activity-sub">A pot of water is heated from below. Click the steps in the right order to build the convection current.</p>
+            </div>
+            <span class="score-pill" id="sequenceCount">0 of 6 steps</span>
+          </div>
+
+          <div class="sequence-grid">
+            <div class="sequence-panel">
+              <h4>Steps to place</h4>
+              <div class="sequence-pool" id="sequencePool"></div>
+            </div>
+            <div class="sequence-panel sequence-panel-order">
+              <h4>Your order</h4>
+              <ol class="sequence-order" id="sequenceOrder"></ol>
+              <p class="sequence-empty" id="sequenceEmpty">Your steps will appear here.</p>
+            </div>
+          </div>
+
+          <div class="activity-actions">
+            <button type="button" class="btn btn-ghost btn-sm" id="sequenceResetBtn">Start over</button>
+            <p class="activity-feedback" id="sequenceFeedback" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================== WORKSHEETS ============================== -->
+    <section class="section section-worksheets" id="worksheets" aria-labelledby="worksheets-title">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="kicker">Printable worksheets</p>
+          <h2 id="worksheets-title">Practice on paper.</h2>
+          <p>Four worksheets for classwork or homework. Open a worksheet, then print it. Each worksheet has a teacher answer key at the end.</p>
+        </div>
+
+        <div class="worksheet-grid">
+          <article class="worksheet-card reveal">
+            <span class="worksheet-number">WS 01</span>
+            <h3>Conduction</h3>
+            <p>Particles, conductors and insulators. Includes a particle diagram task.</p>
+            <a class="worksheet-link" href="worksheets/conduction.html">Open worksheet <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="worksheet-card reveal">
+            <span class="worksheet-number">WS 02</span>
+            <h3>Convection</h3>
+            <p>Fluids, density and convection currents. Includes an ordering task and a drawing task.</p>
+            <a class="worksheet-link" href="worksheets/convection.html">Open worksheet <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="worksheet-card reveal">
+            <span class="worksheet-number">WS 03</span>
+            <h3>Radiation</h3>
+            <p>Infrared waves, surfaces and distance. Includes an experiment plan task.</p>
+            <a class="worksheet-link" href="worksheets/radiation.html">Open worksheet <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="worksheet-card reveal">
+            <span class="worksheet-number">WS 04</span>
+            <h3>Mixed review</h3>
+            <p>All three ways of heat transfer, plus a lunch box design challenge.</p>
+            <a class="worksheet-link" href="worksheets/mixed-review.html">Open worksheet <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+
+        <p class="worksheet-note">Tip: open a worksheet and click <strong>Print worksheet</strong>. The answer key stays closed unless you open it. <a href="worksheets/index.html">See all worksheets and answer keys</a>.</p>
+      </div>
+    </section>
+
+    <!-- ============================== QUIZ ============================== -->
+    <section class="section section-quiz" id="quiz" aria-labelledby="quiz-title">
+      <div class="container">
+        <div class="quiz-shell reveal" id="quizShell">
+          <div class="quiz-head">
+            <div>
+              <p class="kicker">Quiz time</p>
+              <h2 id="quiz-title">Show what you know.</h2>
+            </div>
+            <span class="quiz-progress-label" id="quizProgressLabel">Question 1 of 20</span>
+          </div>
+          <div class="quiz-progress" aria-hidden="true"><span id="quizProgressBar"></span></div>
+
+          <!-- QUESTION VIEW -->
+          <div class="quiz-question-view" id="quizQuestionView">
+            <p class="quiz-kicker" id="quizKicker">Question 1</p>
+            <h3 class="quiz-question" id="quizQuestion">Question text</h3>
+            <div class="quiz-options" id="quizOptions" role="group" aria-labelledby="quizQuestion"></div>
+            <div class="quiz-feedback" id="quizFeedback" role="status" aria-live="polite" hidden>
+              <span class="feedback-icon" id="quizFeedbackIcon" aria-hidden="true"></span>
+              <div>
+                <strong id="quizFeedbackTitle"></strong>
+                <p id="quizFeedbackText"></p>
+              </div>
+            </div>
+            <div class="quiz-actions">
+              <button type="button" class="btn btn-primary" id="quizCheckBtn" disabled>Check answer</button>
+              <button type="button" class="btn btn-primary" id="quizNextBtn" hidden><span id="quizNextLabel">Next question</span>
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- RESULTS VIEW -->
+          <div class="quiz-results" id="quizResults" hidden>
+            <div class="results-top">
+              <div class="score-ring" id="scoreRing" style="--score:0">
+                <div class="score-ring-inner">
+                  <strong id="scoreNumber">0/20</strong>
+                  <span id="scorePercent">0%</span>
+                </div>
+              </div>
+              <div class="results-copy">
+                <span class="result-badge" id="resultBadge">Result</span>
+                <h3 id="resultTitle">Great work!</h3>
+                <p id="resultMessage"></p>
+                <button type="button" class="btn btn-ghost btn-sm" id="retryQuizBtn">
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+                  Try the quiz again
+                </button>
+              </div>
+            </div>
+
+            <div class="submit-card" id="submitCard">
+              <div class="submit-copy">
+                <h4>Send your results to your teacher</h4>
+                <p>Your score and answers go to your teacher's Google Sheet.</p>
+              </div>
+              <form class="submit-form" id="resultForm" novalidate>
+                <div class="field">
+                  <label for="studentName">Your name <span aria-hidden="true">*</span></label>
+                  <input type="text" id="studentName" name="studentName" autocomplete="name" maxlength="80" placeholder="e.g. Ana Santos" required>
+                </div>
+                <div class="field">
+                  <label for="studentClass">Class / section</label>
+                  <input type="text" id="studentClass" name="studentClass" autocomplete="off" maxlength="60" placeholder="e.g. Grade 7 - Rizal">
+                </div>
+                <button type="submit" class="btn btn-primary" id="submitResultsBtn">
+                  <span id="submitBtnLabel">Send my results</span>
+                  <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                </button>
+                <p class="form-status" id="submitStatus" role="status" aria-live="polite"></p>
+                <p class="privacy-note">Only your name, class, answers, score and time on task are sent. Your answers are also saved in this browser.</p>
+              </form>
+            </div>
+
+            <div class="review-block">
+              <h4>Review your answers</h4>
+              <div class="quiz-review" id="quizReview"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+        </span>
+        <div><strong>Heat on the Move</strong><small>Grade 7 Science · Heat Transfer</small></div>
+      </div>
+      <p class="footer-line">Stay curious. Heat is always moving — now you know how to spot it.</p>
+    </div>
+    <div class="container">
+      <details class="teacher-note">
+        <summary>For teachers: connecting Google Sheets</summary>
+        <div class="teacher-note-body">
+          <ol>
+            <li>Open the Google Sheet that should collect learner results. Choose <strong>Extensions → Apps Script</strong>.</li>
+            <li>Replace the default code with the contents of <code>google-apps-script/Code.gs</code>. Save the project.</li>
+            <li>Choose <strong>Deploy → New deployment → Web app</strong>. Set <em>Execute as</em> to yourself and <em>Who has access</em> to <strong>Anyone</strong>. Deploy and authorize.</li>
+            <li>Copy the Web app URL that ends in <code>/exec</code>. Paste it into <code>CONFIG.sheetsEndpoint</code> at the top of <code>app.js</code>.</li>
+            <li>Open the deployed lesson, finish the quiz and send a test result. A <strong>Responses</strong> sheet appears with one new row.</li>
+          </ol>
+          <p>Until the endpoint is connected, results stay in the learner's browser. The full setup guide is in <code>README.md</code>.</p>
+        </div>
+      </details>
+    </div>
+  </footer>
+
+  <!-- FLOATING SORT TRAY -->
+  <div class="sort-tray" id="sortTray" role="region" aria-label="Place the selected card" hidden>
+    <div class="sort-tray-text">
+      <small>Move card to</small>
+      <strong id="sortTrayText">Selected card</strong>
+    </div>
+    <div class="sort-tray-actions">
+      <button type="button" class="tray-btn tray-conduction" data-bin="conduction">Conduction</button>
+      <button type="button" class="tray-btn tray-convection" data-bin="convection">Convection</button>
+      <button type="button" class="tray-btn tray-radiation" data-bin="radiation">Radiation</button>
+      <button type="button" class="tray-return" id="sortTrayReturn" aria-label="Return selected card to the pile" hidden>↩ To pile</button>
+      <button type="button" class="tray-cancel" id="sortTrayCancel" aria-label="Cancel selection">✕</button>
+    </div>
+  </div>
+
+  <noscript>
+    <div class="noscript">This lesson needs JavaScript for the labs, sorting game and quiz. Please turn on JavaScript in your browser.</div>
+  </noscript>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
